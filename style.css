@@ -1,0 +1,281 @@
+/* Seemant Sanskar invite: a scrolling page. The art column is a 720x2560 "stage" (scene 1 over scene 2)
+   that app.js scales to the column width; #app takes the scaled height so the page scrolls natively. */
+
+:root {
+  --ink:   #755c47;
+  --rust:  #a2684d;
+  --deep:  #735942;
+  --bless: #9e664b;
+  --heart: #e98381;
+  --cream: #fbf4ec;
+}
+
+html, body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #f3e9df;
+  -webkit-tap-highlight-color: transparent;
+}
+html.locked, html.locked body { overflow: hidden; height: 100%; }   /* until the curtain is opened */
+
+#app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* Fill beside the art column on wide screens. app.js swaps it to scene 2 while that is in view. */
+#backdrop {
+  position: fixed;
+  inset: 0;
+  background: url(assets/scene1.webp) center / cover no-repeat;
+  filter: blur(28px) saturate(1.05);
+  transform: scale(1.15);
+  transition: background-image .6s;
+}
+
+/* ---------- stage ---------- */
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 720px;
+  height: 3040px;
+  overflow: hidden;
+  transform-origin: 0 0;
+  font-family: 'Baloo Bhai 2', 'Baloo 2', sans-serif;
+  font-weight: 500;
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+#stage img { -webkit-user-drag: none; pointer-events: none; }
+
+#track { position: absolute; left: 0; top: 0; width: 720px; height: 3040px; }
+
+.scene { position: absolute; left: 0; width: 720px; height: 1280px; overflow: hidden; }
+#s1 { top: 0; }
+#s2 { top: 1280px; height: 1760px; }   /* extended by tools/extend_s2.py for the larger text */
+
+/* Layer order: plate < patch < balloons/baby < intro < sparkles < text < next */
+.plate { position: absolute; left: 0; top: 0; width: 720px; height: 100%; display: block; z-index: 0; }
+.patch { position: absolute; display: block; z-index: 1; opacity: 0; }
+.balloon, #baby-group { position: absolute; z-index: 2; }
+#baby-group { left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+#baby { position: absolute; display: block; }
+#intro { position: absolute; left: 0; top: 0; width: 720px; height: 1280px; display: block; z-index: 3; pointer-events: none; }
+.sparkles { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.text { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+#next { z-index: 6; }
+
+/* Balloons: no native button look; taps are alpha hit-tested by app.js, keyboard focus still works. */
+.balloon {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  -webkit-appearance: none;
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  pointer-events: none;
+}
+.balloon img { display: block; width: 100%; height: 100%; }
+
+/* ---------- text lines (geometry from --y / --h / --fs, stage px) ---------- */
+.line {
+  position: absolute;
+  left: 0;
+  width: 720px;
+  margin: 0;
+  top: calc(var(--y) * 1px);
+  height: calc(var(--h) * 1px);
+  line-height: calc(var(--h) * 1px);
+  font-size: calc(var(--fs, 28) * 1px);
+  font-weight: 500;
+  text-align: center;
+  white-space: pre;
+  opacity: 0;
+}
+.line img { display: inline-block; height: 100%; vertical-align: top; }
+.scr, .hd { font-family: 'Shrikhand', 'Baloo Bhai 2', serif; font-weight: 400; }
+.deva { font-family: 'Baloo 2', 'Baloo Bhai 2', sans-serif; }
+.dots { font-size: 16px; letter-spacing: .5px; }   /* 62 dots as in the client's card, kept as a dotted blank */
+.scr { color: var(--rust); }
+.hd  { color: var(--deep); }
+.em  { font-weight: 600; color: var(--bless); }
+.line b { font-weight: 700; color: var(--bless); }
+#t2 [data-group="1"] b { color: var(--rust); }   /* the date */
+/* Legibility over the watercolour art: a soft cream halo, and a touch deeper accents for small text (WCAG AA). */
+.line { text-shadow: 0 0 1px rgba(251,244,236,.9), 0 0 3px rgba(251,244,236,.8); }
+.em, .line b { color: #905d44; }
+#t2 [data-group="1"] b { color: #966047; }
+
+.text a { color: inherit; pointer-events: auto; }
+a[href^="tel:"] {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+
+.orn { display: inline-block; width: 240px; height: 16px; vertical-align: top; color: var(--deep); fill: currentColor; }
+.ic  { width: 1em; height: 1em; vertical-align: -0.12em; fill: currentColor; }
+
+/* ---------- pills ---------- */
+.btns { display: flex; justify-content: center; gap: 10px; }
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: 172px;
+  height: 60px;
+  border-radius: 30px;
+  border: 1px solid rgba(162,104,77,.35);
+  background: rgba(251,244,236,.82);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(117,92,71,.12);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #966047;
+  text-decoration: none;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+.pill .ic { width: 24px; height: 24px; flex: none; }
+.pill::after { content: ""; position: absolute; inset: -18px -5px; border-radius: 40px; }
+a[href^="tel:"] { position: relative; }
+a[href^="tel:"]::after { content: ""; position: absolute; inset: -12px -8px; }
+.pill:active { transform: scale(.96); }
+
+/* ---------- next chevron ---------- */
+#next {
+  position: absolute;
+  left: 338px;
+  top: 1196px;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+}
+#next svg { display: block; width: 100%; height: 100%; fill: currentColor; filter: drop-shadow(0 0 2px rgba(251,244,236,.9)); }
+#next::after { content: ""; position: absolute; inset: -22px; }
+
+/* ---------- curtain: full-screen opening gate (the video's pink/blue panels with baby fists) ---------- */
+#curtain { position: fixed; inset: 0; z-index: 50; cursor: pointer; overflow: hidden; }
+#curtain .half {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  /* the 720x1280 curtain image, cover-fitted to the viewport and split at its centre */
+  --cw: max(100vw, 56.25vh);
+  --ch: max(177.78vw, 100vh);
+  background: url(assets/curtain.webp) no-repeat;
+  background-size: var(--cw) var(--ch);
+}
+#curtain .left  { left: 0;   background-position: calc(50vw - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
+#curtain .right { left: 50%; background-position: calc(0px - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
+#hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(10vh, calc(env(safe-area-inset-bottom) + 28px));
+  width: -webkit-fit-content;
+  width: fit-content;
+  margin: 0 auto;
+  height: 46px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-radius: 23px;
+  border: 1px solid rgba(117,92,71,.2);
+  background: rgba(251,244,236,.85);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: 'Baloo Bhai 2', sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 44px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* ---------- sparkles ---------- */
+#burst { position: absolute; inset: 0; z-index: 30; pointer-events: none; }
+.spk {
+  position: absolute;
+  overflow: visible;
+  color: #fff;
+  fill: #fff;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
+  pointer-events: none;
+}
+#burst .spk { color: #f3d27a; fill: #f3d27a; }
+
+/* ---------- controls (viewport, outside the stage) ---------- */
+#controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+#controls[hidden] { display: none; }
+#controls button {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(117,92,71,.25);
+  background: rgba(251,244,236,.72);
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  box-shadow: 0 2px 10px rgba(117,92,71,.15);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .12s ease-out;
+}
+#controls button:active { transform: scale(.92); }
+#controls button { position: relative; }
+#controls button::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; }
+#controls svg { width: 20px; height: 20px; fill: currentColor; }
+
+/* ---------- focus ---------- */
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+.balloon:focus-visible { outline-offset: -3px; }   /* sprites touch the frame edges */
+.scene:focus { outline: none; }
+#curtain:focus-visible { outline-offset: -8px; }
+
+/* ---------- modes ---------- */
+html.still .line { opacity: 1; }
+html.still :is(#curtain, #intro, #controls, .sparkles, #burst, #next),
+html.notext :is(.text, #next, #controls) { display: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #backdrop, .pill, #controls button { transition: none; }
+  .pill:active, #controls button:active { transform: none; }
+}

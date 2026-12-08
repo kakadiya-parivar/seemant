@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M7 6.5l5 4.6 5-4.6" opacity=".5"/>
+    <path d="M7 12.4l5 4.6 5-4.6"/>
+  </symbol>
+
+  <symbol id="i-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 9.2H7.6L11.3 6a.7.7 0 0 1 1.2.5v11a.7.7 0 0 1-1.2.5L7.6 14.8H4.6a1 1 0 0 1-1-1v-3.6a1 1 0 0 1 1-1z"/>
+    <path d="M15.6 9.4a3.7 3.7 0 0 1 0 5.2"/>
+    <path d="M18.1 6.9a7.2 7.2 0 0 1 0 10.2"/>
+  </symbol>
+
+  <symbol id="i-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 9.2H7.6L11.3 6a.7.7 0 0 1 1.2.5v11a.7.7 0 0 1-1.2.5L7.6 14.8H4.6a1 1 0 0 1-1-1v-3.6a1 1 0 0 1 1-1z"/>
+    <path d="M15.6 9.3l5.4 5.4M21 9.3l-5.4 5.4"/>
+  </symbol>
+
+  <symbol id="i-replay" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4.6 12a7.4 7.4 0 1 0 2.17-5.23"/>
+    <path d="M6.6 3.4v3.6h3.6"/>
+  </symbol>
+
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5.3 3.6h2.6a1.2 1.2 0 0 1 1.17.93l.62 2.7a1.2 1.2 0 0 1-.34 1.13L7.85 9.81a13 13 0 0 0 5.9 5.9l1.45-1.5a1.2 1.2 0 0 1 1.13-.34l2.7.62a1.2 1.2 0 0 1 .93 1.17v2.6a1.8 1.8 0 0 1-1.95 1.79A15.5 15.5 0 0 1 3.55 5.55 1.8 1.8 0 0 1 5.3 3.6z"/>
+  </symbol>
+
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 21.2C9.2 18.6 5.5 14.6 5.5 10a6.5 6.5 0 0 1 13 0c0 4.6-3.7 8.6-6.5 11.2z"/>
+    <circle cx="12" cy="10" r="2.4"/>
+  </symbol>
+
+  <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3.6" y="5.2" width="16.8" height="15.2" rx="2.6"/>
+    <path d="M3.6 9.8h16.8M8.2 3.4v3.6M15.8 3.4v3.6"/>
+    <path d="M12 17.6c-2-1.3-2.9-2.3-2.9-3.4a1.45 1.45 0 0 1 2.9-.6 1.45 1.45 0 0 1 2.9.6c0 1.1-.9 2.1-2.9 3.4z" fill="currentColor" stroke-width="1"/>
+  </symbol>
+
+  <!-- Lines fade to transparent at the outer ends. The gradient is applied as a mask
+       (white stops) so the stroke itself stays currentColor: currentColor inside
+       gradient stops does not reliably inherit through an external <use>. -->
+  <symbol id="i-ornament" viewBox="0 0 200 14">
+    <linearGradient id="orn-fade-g" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="192" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset=".38" stop-color="#fff"/>
+      <stop offset=".62" stop-color="#fff"/>
+      <stop offset=".8" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="orn-fade" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="14">
+      <rect width="200" height="14" fill="url(#orn-fade-g)"/>
+    </mask>
+    <g stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none" mask="url(#orn-fade)">
+      <path d="M10 7H84M116 7H190"/>
+    </g>
+    <circle cx="89" cy="7" r="1.1" fill="currentColor"/>
+    <circle cx="111" cy="7" r="1.1" fill="currentColor"/>
+    <path fill="#e98381" d="M100 11.6C96.3 9.2 94.6 7.4 94.6 5.4a2.7 2.7 0 0 1 5.4-1.1 2.7 2.7 0 0 1 5.4 1.1c0 2-1.7 3.8-5.4 6.2z"/>
+  </symbol>
+
+  <!-- 4-point twinkle from the source video. The core follows currentColor unless the
+       CSS custom property spk-core is set (e.g. white core on the gold tap burst). -->
+  <symbol id="i-sparkle" viewBox="0 0 100 100">
+    <path fill="currentColor" opacity=".85" d="M50 3Q58 42 93 50 58 58 50 97 42 58 7 50 42 42 50 3z"/>
+    <path style="fill:var(--spk-core,currentColor)" d="M50 29Q53.6 46.4 68 50 53.6 53.6 50 71 46.4 53.6 32 50 46.4 46.4 50 29z"/>
+  </symbol>
+</svg>

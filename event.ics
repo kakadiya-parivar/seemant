@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//seemant-sanskar//invite//GU
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:seemant-sanskar-riddhi-20261220@jaygajera31-bot.github.io
+DTSTAMP:20261201T000000Z
+DTSTART:20261220T120000Z
+DTEND:20261220T150000Z
+SUMMARY:સીમંત સંસ્કાર - અ.સૌ. રિધ્ધિ
+LOCATION:સ્વાગતમ્ ગાર્ડન રેસ્ટોરન્ટ\,પાર્ટી પ્લોટ\, મનીષ નગર\, સામે. અમિ પાર્ક\, કૈલાશ નગર સોસાયટી\, ડભોલી\,સુરત
+DESCRIPTION:ભોજન સમારંભ: તા. 20-12-2026 રવિવાર સાંજે 5:30 કલાકે
+Location: https://maps.app.goo.gl/V2o9z4rjThA3dzbK9
+URL:https://maps.app.goo.gl/V2o9z4rjThA3dzbK9
+END:VEVENT
+END:VCALENDAR
