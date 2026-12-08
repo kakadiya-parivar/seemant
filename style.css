@@ -193,8 +193,8 @@ a[href^="tel:"]::after { content: ""; position: absolute; inset: -12px -8px; }
   background: url(assets/curtain.webp) no-repeat;
   background-size: var(--cw) var(--ch);
 }
-#curtain .left  { left: 0;   background-position: calc(50vw - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
-#curtain .right { left: 50%; background-position: calc(0px - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
+#curtain .left  { left: 0;   background-color: #f3dfe6; background-position: calc(50vw - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
+#curtain .right { left: 50%; background-color: #dfe9f6; background-position: calc(0px - var(--cw) / 2) calc(50vh - var(--ch) / 2); }
 #hint {
   position: absolute;
   left: 0;
