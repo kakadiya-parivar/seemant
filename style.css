@@ -35,6 +35,7 @@ html.locked, html.locked body { overflow: hidden; height: 100%; }   /* until the
   transform: scale(1.15);
   transition: background-image .6s;
 }
+@media (max-width: 760px) { #backdrop { display: none; } }   /* the art column is full width on phones */
 
 /* ---------- stage ---------- */
 #stage {
@@ -42,7 +43,7 @@ html.locked, html.locked body { overflow: hidden; height: 100%; }   /* until the
   left: 0;
   top: 0;
   width: 720px;
-  height: 3040px;
+  height: 3180px;
   overflow: hidden;
   transform-origin: 0 0;
   font-family: 'Baloo Bhai 2', 'Baloo 2', sans-serif;
@@ -57,11 +58,11 @@ html.locked, html.locked body { overflow: hidden; height: 100%; }   /* until the
 }
 #stage img { -webkit-user-drag: none; pointer-events: none; }
 
-#track { position: absolute; left: 0; top: 0; width: 720px; height: 3040px; }
+#track { position: absolute; left: 0; top: 0; width: 720px; height: 3180px; }
 
 .scene { position: absolute; left: 0; width: 720px; height: 1280px; overflow: hidden; }
 #s1 { top: 0; }
-#s2 { top: 1280px; height: 1760px; }   /* extended by tools/extend_s2.py for the larger text */
+#s2 { top: 1280px; height: 1900px; }   /* extended by tools/extend_s2.py for the larger text */
 
 /* Layer order: plate < patch < balloons/baby < intro < sparkles < text < next */
 .plate { position: absolute; left: 0; top: 0; width: 720px; height: 100%; display: block; z-index: 0; }
@@ -103,6 +104,7 @@ html.locked, html.locked body { overflow: hidden; height: 100%; }   /* until the
   text-align: center;
   white-space: pre;
   opacity: 0;
+  visibility: hidden;   /* unrevealed links/pills can't be tapped or tabbed to */
 }
 .line img { display: inline-block; height: 100%; vertical-align: top; }
 .scr, .hd { font-family: 'Shrikhand', 'Baloo Bhai 2', serif; font-weight: 400; }
@@ -141,9 +143,7 @@ a[href^="tel:"] {
   height: 60px;
   border-radius: 30px;
   border: 1px solid rgba(162,104,77,.35);
-  background: rgba(251,244,236,.82);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(251,244,236,.92);
   box-shadow: 0 2px 10px rgba(117,92,71,.12);
   font-size: 25px;
   font-weight: 600;
@@ -208,9 +208,7 @@ a[href^="tel:"]::after { content: ""; position: absolute; inset: -12px -8px; }
   box-sizing: border-box;
   border-radius: 23px;
   border: 1px solid rgba(117,92,71,.2);
-  background: rgba(251,244,236,.85);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  background: rgba(251,244,236,.92);
   font-family: 'Baloo Bhai 2', sans-serif;
   font-weight: 600;
   font-size: 18px;
@@ -251,9 +249,7 @@ a[href^="tel:"]::after { content: ""; position: absolute; inset: -12px -8px; }
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(117,92,71,.25);
-  background: rgba(251,244,236,.72);
-  -webkit-backdrop-filter: blur(10px) saturate(1.2);
-  backdrop-filter: blur(10px) saturate(1.2);
+  background: rgba(251,244,236,.9);
   box-shadow: 0 2px 10px rgba(117,92,71,.15);
   color: var(--ink);
   cursor: pointer;
@@ -271,7 +267,7 @@ a[href^="tel:"]::after { content: ""; position: absolute; inset: -12px -8px; }
 #curtain:focus-visible { outline-offset: -8px; }
 
 /* ---------- modes ---------- */
-html.still .line { opacity: 1; }
+html.still .line { opacity: 1; visibility: visible; }
 html.still :is(#curtain, #intro, #controls, .sparkles, #burst, #next),
 html.notext :is(.text, #next, #controls) { display: none !important; }
 

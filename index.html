@@ -21,7 +21,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/baloobhai2-gujarati.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/shrikhand-gujarati.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/curtain.webp" as="image" type="image/webp">
+<link rel="preload" href="assets/curtain.webp" as="image" type="image/webp" fetchpriority="high">
+<link rel="preload" href="timeline.json" as="fetch" crossorigin>
 <link rel="preload" href="assets/scene1.webp" as="image" type="image/webp">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="style.css">
@@ -40,13 +41,8 @@
         <video id="intro" aria-hidden="true" src="assets/intro.mp4" poster="assets/curtain.webp" muted playsinline preload="auto"></video>
         <div class="sparkles" id="sp1" aria-hidden="true"></div>
         <div class="text" id="t1">
-          <div class="line" data-group="1" style="--y:582;--h:74"><img src="assets/ganesh.png" alt="॥ શ્રી ગણેશાય નમઃ ॥"></div>
-          <h1 class="line scr" data-group="2" style="--y:660;--h:76;--fs:60">‘સીમંત સંસ્કાર’</h1>
-          <p class="line" data-group="3" style="--y:742;--h:28;--fs:26"><span class="deva" lang="hi">स्नेही श्री</span><span class="dots" aria-hidden="true">..............................................................</span></p>
-          <p class="line" data-group="3" style="--y:776;--h:38">સહર્ષ ખુશાલી સાથે જણાવવાનું</p>
-          <p class="line" data-group="3" style="--y:814;--h:38">કે અમારા બ્રાહ્મણી માતાજી ની</p>
-          <p class="line" data-group="3" style="--y:852;--h:38">અસીમ કૃપાથી મોટી ધરાઈ</p>
-          <p class="line" data-group="3" style="--y:890;--h:38">નિવાસી (હાલ સુરત)</p>
+          <div class="line" data-group="1" style="--y:596;--h:94"><img src="assets/ganesh.webp" alt="॥ શ્રી ગણેશાય નમઃ ॥"></div>
+          <h1 class="line scr" data-group="2" style="--y:694;--h:76;--fs:64">‘સીમંત સંસ્કાર’</h1>
         </div>
         <button id="next" aria-label="નીચે જુઓ"><svg aria-hidden="true"><use href="assets/icons.svg#i-chevron"/></svg></button>
       </section>
@@ -62,28 +58,31 @@
         </div>
         <div class="sparkles" id="sp2" aria-hidden="true"></div>
         <div class="text" id="t2">
-          <p class="line em" data-group="1" style="--y:506;--h:38">અ.સૌ હંસાબેન તથા શ્રી ઈશ્વરભાઈ</p>
-          <p class="line em" data-group="1" style="--y:544;--h:38">વાલજીભાઈ કાકડીયા ના સુપુત્ર</p>
-          <p class="line" data-group="1" style="--y:588;--h:38">ચિ. વિશાલ ના ધર્મપત્ની</p>
-          <p class="line scr" data-group="1" style="--y:630;--h:82;--fs:62">અ.સૌ. રિધ્ધિ</p>
-          <p class="line" data-group="2" style="--y:722;--h:38">ના સીમંતવિધિ નું શુભ મુહૂર્ત સવંત 2083</p>
-          <p class="line" data-group="2" style="--y:760;--h:38">ના માગશર સુદ, અગિયારસ ને રવિવાર</p>
-          <p class="line" data-group="2" style="--y:798;--h:38">તારીખ <b>20/12/2026</b> ના શુભ દિવસે  રાખેલ છે.</p>
-          <h2 class="line hd" data-group="3" style="--y:862;--h:54;--fs:40">નિમંત્રક</h2>
-          <div class="line" data-group="3" style="--y:916;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
-          <p class="line em" data-group="3" style="--y:934;--h:38">શ્રી ઈશ્વરભાઈ કાકડીયા</p>
-          <p class="line em" data-group="3" style="--y:972;--h:38"><a href="tel:+917698735334"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg> 7698735334</a></p>
-          <h2 class="line hd" data-group="4" style="--y:1036;--h:54;--fs:40">ભોજન સમારંભ</h2>
-          <div class="line" data-group="4" style="--y:1090;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
-          <p class="line" data-group="4" style="--y:1108;--h:38">આ શુભ પ્રસંગે યોજેલ ભોજન સમારંભ</p>
-          <p class="line" data-group="4" style="--y:1146;--h:38">તા. 20-12-2026 રવિવાર સાંજે 5:30 કલાકે</p>
-          <p class="line" data-group="4" style="--y:1184;--h:38">આપશ્રી <b>સજોડે</b> પધારશોજી</p>
-          <h2 class="line hd" data-group="5" style="--y:1248;--h:54;--fs:40">સ્થળ</h2>
-          <div class="line" data-group="5" style="--y:1302;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
-          <p class="line em" data-group="5" style="--y:1320;--h:38">સ્વાગતમ્ ગાર્ડન રેસ્ટોરન્ટ,પાર્ટી પ્લોટ</p>
-          <p class="line" data-group="5" style="--y:1358;--h:38">મનીષ નગર, સામે. અમિ પાર્ક,</p>
-          <p class="line" data-group="5" style="--y:1396;--h:38">કૈલાશ નગર સોસાયટી, ડભોલી,સુરત</p>
-          <div class="btns line" data-group="6" style="--y:1456;--h:60">
+          <p class="line" data-group="1" style="--y:506;--h:34;--fs:26"><span class="deva" lang="hi">स्नेही श्री</span><span class="dots" aria-hidden="true">..............................................................</span></p>
+          <p class="line" data-group="1" style="--y:546;--h:38">સહર્ષ ખુશાલી સાથે જણાવવાનું કે અમારા બ્રાહ્મણી</p>
+          <p class="line" data-group="1" style="--y:584;--h:38">માતાજી ની અસીમ કૃપાથી મોટી ધરાઈ નિવાસી (હાલ સુરત)</p>
+          <p class="line em" data-group="2" style="--y:646;--h:38">અ.સૌ હંસાબેન તથા શ્રી ઈશ્વરભાઈ</p>
+          <p class="line em" data-group="2" style="--y:684;--h:38">વાલજીભાઈ કાકડીયા ના સુપુત્ર</p>
+          <p class="line" data-group="2" style="--y:728;--h:38">ચિ. વિશાલ ના ધર્મપત્ની</p>
+          <p class="line scr" data-group="2" style="--y:770;--h:82;--fs:62">અ.સૌ. રિધ્ધિ</p>
+          <p class="line" data-group="3" style="--y:862;--h:38">ના સીમંતવિધિ નું શુભ મુહૂર્ત સવંત 2083</p>
+          <p class="line" data-group="3" style="--y:900;--h:38">ના માગશર સુદ, અગિયારસ ને રવિવાર</p>
+          <p class="line" data-group="3" style="--y:938;--h:38">તારીખ <b>20/12/2026</b> ના શુભ દિવસે  રાખેલ છે.</p>
+          <h2 class="line hd" data-group="4" style="--y:1002;--h:54;--fs:40">નિમંત્રક</h2>
+          <div class="line" data-group="4" style="--y:1056;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
+          <p class="line em" data-group="4" style="--y:1074;--h:38">શ્રી ઈશ્વરભાઈ કાકડીયા</p>
+          <p class="line em" data-group="4" style="--y:1112;--h:38"><a href="tel:+917698735334"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-phone"/></svg> 7698735334</a></p>
+          <h2 class="line hd" data-group="5" style="--y:1176;--h:54;--fs:40">ભોજન સમારંભ</h2>
+          <div class="line" data-group="5" style="--y:1230;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
+          <p class="line" data-group="5" style="--y:1248;--h:38">આ શુભ પ્રસંગે યોજેલ ભોજન સમારંભ</p>
+          <p class="line" data-group="5" style="--y:1286;--h:38">તા. 20-12-2026 રવિવાર સાંજે 5:30 કલાકે</p>
+          <p class="line" data-group="5" style="--y:1324;--h:38">આપશ્રી <b>સજોડે</b> પધારશોજી</p>
+          <h2 class="line hd" data-group="6" style="--y:1388;--h:54;--fs:40">સ્થળ</h2>
+          <div class="line" data-group="6" style="--y:1442;--h:16" aria-hidden="true"><svg class="orn"><use href="assets/icons.svg#i-ornament"/></svg></div>
+          <p class="line em" data-group="6" style="--y:1460;--h:38">સ્વાગતમ્ ગાર્ડન રેસ્ટોરન્ટ,પાર્ટી પ્લોટ</p>
+          <p class="line" data-group="6" style="--y:1498;--h:38">મનીષ નગર, સામે. અમિ પાર્ક,</p>
+          <p class="line" data-group="6" style="--y:1536;--h:38">કૈલાશ નગર સોસાયટી, ડભોલી,સુરત</p>
+          <div class="btns line" data-group="7" style="--y:1596;--h:60">
             <a id="btn-location" class="pill" href="https://maps.app.goo.gl/V2o9z4rjThA3dzbK9" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-pin"/></svg><span>લોકેશન</span></a>
             <a id="btn-calendar" class="pill" target="_blank" rel="noopener" aria-label="કેલેન્ડરમાં ઉમેરો"><svg class="ic" aria-hidden="true"><use href="assets/icons.svg#i-calendar"/></svg><span>કેલેન્ડર</span></a>
           </div>

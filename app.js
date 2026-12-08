@@ -43,6 +43,7 @@
   let babyTl = null, nextBounce = null, fallbackCall = null, knock = null, hintAnim = null;
   let muted = false, resumeMusic = false, gest = null, scrollRaf = 0, backdropScene = 1;
   const vol = {v: 0};
+  const VOL_RO = (() => { const a = document.createElement('audio'); a.volume = .5; return a.volume !== .5; })();
 
   // ---------- static setup ----------
   if (STILL) root.classList.add('still');
@@ -61,8 +62,11 @@
   window.addEventListener('load', fit);
 
   if (!STILL) { showLoader(); bindEvents(); }
-  const getT = () => fetch('timeline.json').then(r => r.json());
-  getT().catch(getT).then(boot).catch(err => console.error('timeline.json:', err));
+  (function load(n) {                              // retry flaky mobile data with backoff
+    fetch('timeline.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(boot, err => { console.error('timeline.json:', err); setTimeout(() => load(n + 1), Math.min(8000, 1000 * 2 ** n)); });
+  })(0);
 
   function boot(data) {
     T = data;
@@ -78,13 +82,13 @@
     ready = true;
     hintIdle();
     if (START2) skipCurtain();
-    else if (pendingOpen) open();
+    else if (pendingOpen || q.get('autoopen') === '1') open();   // autoopen: headless tests (no gesture)
   }
 
   // ---------- layout: one scaled art column, natively scrolled ----------
   function fit() {
     const vv = window.visualViewport;
-    if (vv && vv.scale > 1.01) return;            // pinch-zoomed: keep the layout still
+    if (vv && vv.scale > 1.01 && stage.style.transform) return; // pinch-zoomed: keep the layout still
     const W = root.clientWidth || window.innerWidth; // clientWidth excludes a desktop scrollbar
     if (!W) return;
     const colW = W <= 760 ? W : 540;              // phones: full width; wider screens: a phone-like column
@@ -142,7 +146,7 @@
 
     gsap.set(intro, {autoAlpha: 0});
     gsap.set(next, {autoAlpha: 0, y: 0});
-    gsap.set(lines[1].concat(lines[2]), {clearProps: 'opacity,filter'}); // back to the CSS opacity:0
+    gsap.set(lines[1].concat(lines[2]), {clearProps: 'opacity,visibility,filter'}); // back to the CSS hidden state
     const p0 = T.s2.babyPath[0];
     gsap.set(babyGroup, REDUCED ? {x: 0, y: 0} : {x: p0[1], y: p0[2]});
     balloons.forEach(b => {
@@ -180,6 +184,7 @@
     music.pause();
     try { intro.currentTime = 0; music.currentTime = 0; } catch (e) { /* media not loaded yet */ }
     reset();
+    lastOpenAt = Date.now();
     curtain.focus({preventScroll: true});
   }
 
@@ -262,8 +267,7 @@
 
   // The video's scene-1 build (footprints walking, dragonflies, butterflies) plays behind the opening curtain.
   function startIntro() {
-    const run = runId;
-    try { intro.currentTime = T.intro.curtainOpenEnds; } catch (e) { /* not seekable yet */ }
+    const run = runId;                               // intro.mp4 starts at the scene-1 build (curtain part trimmed)
     safePlay(intro, () => { if (run === runId) endIntro(true); });
     fallbackCall = gsap.delayedCall(3, () => { if (!videoLive) endIntro(true); });
   }
@@ -272,7 +276,8 @@
     if (!opened || introOver || videoLive) return;
     videoLive = true;
     if (fallbackCall) fallbackCall.kill();
-    gsap.set(intro, {autoAlpha: 1});
+    const show = () => { if (!introOver) gsap.set(intro, {autoAlpha: 1}); };
+    if (intro.requestVideoFrameCallback) intro.requestVideoFrameCallback(show); else show();
   }
 
   // Video done (or unusable): the static layers beneath are pixel-identical to its last frame.
@@ -342,11 +347,11 @@
     revealed.add(n + ':' + g);
     const els = lines[n].filter(el => el.dataset.group === String(g)), R = T.reveal;
     if (REDUCED) {
-      gsap.to(els, {opacity: 1, duration: .4, ease: 'none'});
+      gsap.to(els, {autoAlpha: 1, duration: .4, ease: 'none'});
     } else {
       // the video's reveal: blurred and transparent -> sharp. clearProps: a lingering filter breaks the pills' glass
-      gsap.fromTo(els, {opacity: 0, filter: `blur(${R.blurPx}px)`},
-        {opacity: 1, filter: 'blur(0px)', duration: R.duration, ease: R.ease, stagger: .08, clearProps: 'filter'});
+      gsap.fromTo(els, {autoAlpha: 0, filter: `blur(${R.blurPx}px)`},
+        {autoAlpha: 1, filter: 'blur(0px)', duration: R.duration, ease: R.ease, stagger: .08, clearProps: 'filter'});
     }
     if (n === 1 && g === lastGroup[1]) gsap.delayedCall(REDUCED ? .4 : R.duration, s1TextDone);
     if (n === 2 && g === 1) startBaby();
@@ -384,7 +389,7 @@
     sec[1].inert = sec[2].inert = false;
     groupsIn(1).forEach(g => revealed.add('1:' + g));
     queue = queue.filter(k => k[0] !== '1');
-    gsap.set(lines[1], {opacity: 1});
+    gsap.set(lines[1], {autoAlpha: 1});
     s1TextDone();
     muted = true;
     musicUI();
@@ -404,7 +409,8 @@
     if (scrollRaf) return;
     scrollRaf = requestAnimationFrame(() => {
       scrollRaf = 0;
-      const n = window.pageYOffset + window.innerHeight / 2 > sceneTop(2) ? 2 : 1;
+      const n = window.pageYOffset + window.innerHeight / 2 > 1280 * scale ? 2 : 1; // the stage starts at y 0
+      if (opened && !introOver && window.pageYOffset > 640 * scale) endIntro(true);   // scene 1 scrolled away
       if (n !== backdropScene) setBackdrop(n);
     });
   }
@@ -598,7 +604,7 @@
   }
 
   function onKey(e) {
-    if (opened || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (opened || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     if ((e.key === 'Enter' || e.key === ' ') && !(e.target.closest && e.target.closest('a, button'))) {
       e.preventDefault();
       requestOpen();
@@ -637,6 +643,11 @@
   function toggleMusic() {
     muted = !muted;
     musicUI();
+    if (VOL_RO) {                                    // iOS: volume is read-only, so fades would do nothing
+      music.muted = muted;
+      if (!muted && music.paused) safePlay(music);
+      return;
+    }
     if (muted) fadeMusic(0, .4, () => music.pause());
     else musicOn(.4);
   }
@@ -678,6 +689,9 @@
   }
 
   // ---------- test modes ----------
+  if (q.get('debug') === '1') window.__inv = {get queue() { return queue.slice(); }, get revealed() { return Array.from(revealed); },
+    get pumping() { return pumping; }, get opened() { return opened; }, get inView() { return inView.slice(); }, groups: groupOf};
+
   function stillMode() {
     if (START2) {
       window.scrollTo(0, sceneTop(2));
